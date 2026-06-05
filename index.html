@@ -1,18 +1,92 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
+    <meta charset="UTF-8">
+    <title>Mi Portal de Juegos Flash</title>
 
-<title>Mis Juegos Flash</title>
+    <!-- Ruffle (emulador Flash) -->
+    <script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
 
-<script src="https://unpkg.com/@ruffle-rs/ruffle"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #111;
+            color: white;
+            text-align: center;
+        }
 
+        header {
+            background: #222;
+            padding: 15px;
+            font-size: 22px;
+        }
+
+        #menu {
+            padding: 10px;
+            background: #1b1b1b;
+        }
+
+        button {
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            background: #444;
+            color: white;
+        }
+
+        button:hover {
+            background: #666;
+        }
+
+        #game-container {
+            margin-top: 20px;
+        }
+    </style>
 </head>
 
 <body>
 
-<h1>🎮 Mis Juegos Flash</h1>
+<header>
+    🎮 Mi Web de Juegos Flash
+</header>
 
-<div id="game"></div>
+<div id="menu">
+    <button onclick="cargarJuego('juegos/bartender.swf')">
+        Bartender: The Right Mix
+    </button>
+</div>
+
+<div id="game-container"></div>
+
+<script>
+function cargarJuego(ruta) {
+
+    const container = document.getElementById("game-container");
+
+    // limpiar juego anterior
+    container.innerHTML = "";
+
+    // crear player de Ruffle
+    const ruffle = window.RufflePlayer.newest();
+    const player = ruffle.createPlayer();
+
+    // tamaño del juego
+    player.style.width = "900px";
+    player.style.height = "600px";
+
+    container.appendChild(player);
+
+    // cargar SWF
+    player.load(ruta);
+}
+
+// cargar automáticamente el primer juego
+window.addEventListener("load", () => {
+    cargarJuego("juegos/bartender.swf");
+});
+</script>
 
 </body>
 </html>
